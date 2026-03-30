@@ -1,26 +1,383 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Sellum — cores principais da marca */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-red-hat);
+  --color-sellum-bg: #000000;
+  --color-sellum-card: #000000;
+  --color-sellum-card-alt: #000000;
+  --color-sellum-border: rgba(255, 255, 255, 0.08);
+  /* Azul institucional */
+  --color-sellum-primary: #161ba9;
+  --color-sellum-primary-mid: #2a3dd6;
+  /* Azul claro (sem matiz roxa) — deriva do primário */
+  --color-sellum-primary-soft: #4d82ff;
+  --color-sellum-primary-deep: #0a0d6b;
+  --color-sellum-cta: #161ba9;
+  --color-sellum-muted: #a1a1aa;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+}
+
+/* Camadas do produto */
+.built-for-panel {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .built-for-panel {
+    scroll-snap-stop: normal;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-sellum-bg text-zinc-100 antialiased;
+  font-family: var(--font-red-hat), system-ui, sans-serif;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-sellum-primary) 45%, transparent);
+  color: #fff;
+}
+
+/* Atmosfera fixa — profundidade Sellum em todo o site */
+.page-atmosphere {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Reservado: camada global de brilho (desligada = preto máximo) */
+.page-atmosphere::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+}
+
+/* Textura micro-grid — GPU-friendly, contraste tech */
+.page-atmosphere::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.055;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-atmosphere::after {
+    opacity: 0.035;
+  }
+}
+
+/* Hero — mesh alinhado à marca */
+.bg-tech-mesh {
+  background-color: #000000;
+  background-image:
+    radial-gradient(ellipse 100% 72% at 50% -28%, rgba(22, 27, 169, 0.18), transparent 56%),
+    radial-gradient(ellipse 58% 48% at 92% 4%, rgba(22, 27, 169, 0.38), transparent 52%),
+    radial-gradient(ellipse 48% 42% at 6% 88%, rgba(22, 27, 169, 0.12), transparent 50%);
+}
+
+.bg-tech-grid {
+  background-size: 72px 72px;
+  background-image:
+    linear-gradient(to right, rgba(42, 61, 214, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  mask-image: linear-gradient(to bottom, black 0%, black 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 58%, transparent 100%);
+}
+
+.text-gradient-tech {
+  background: linear-gradient(
+    125deg,
+    #ffffff 0%,
+    #dce8ff 28%,
+    var(--color-sellum-primary-soft) 52%,
+    var(--color-sellum-primary-mid) 78%,
+    var(--color-sellum-primary) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-accent {
+  background: linear-gradient(
+    90deg,
+    #d8e4ff 0%,
+    var(--color-sellum-primary-soft) 38%,
+    var(--color-sellum-primary-mid) 72%,
+    var(--color-sellum-primary) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary-tech {
+  @apply inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold text-white transition;
+  background: linear-gradient(
+    180deg,
+    #1a22c2 0%,
+    var(--color-sellum-primary) 48%,
+    #0f147a 100%
+  );
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+    0 14px 44px -14px rgba(22, 27, 169, 0.65),
+    0 0 40px -12px rgba(22, 27, 169, 0.35);
+  @apply hover:brightness-110 active:scale-[0.98];
+  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+  outline-color: color-mix(in srgb, var(--color-sellum-primary-soft) 70%, transparent);
+}
+
+.btn-secondary-tech {
+  @apply inline-flex items-center justify-center rounded-full border px-6 py-3.5 text-sm font-medium text-zinc-100 backdrop-blur-sm transition;
+  border-color: color-mix(in srgb, var(--color-sellum-primary-mid) 35%, transparent);
+  background: rgba(22, 27, 169, 0.08);
+  @apply hover:border-[#2a3dd6]/45 hover:bg-[#161BA9]/15 active:scale-[0.98];
+  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+  outline-color: color-mix(in srgb, var(--color-sellum-primary-soft) 55%, transparent);
+}
+
+.surface-tech {
+  @apply rounded-2xl backdrop-blur-xl;
+  border: 1px solid color-mix(in srgb, var(--color-sellum-primary-mid) 22%, transparent);
+  background: linear-gradient(
+    165deg,
+    #000000 0%,
+    rgba(22, 27, 169, 0.03) 45%,
+    #000000 100%
+  );
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.035) inset,
+    0 24px 64px -32px rgba(22, 27, 169, 0.22);
+}
+
+.surface-tech-glow {
+  @apply relative rounded-2xl p-px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(22, 27, 169, 0.35) 38%,
+    rgba(22, 27, 169, 0.22) 65%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+}
+
+.surface-tech-glow > .surface-tech-inner {
+  @apply h-full rounded-[0.9375rem] backdrop-blur-xl;
+  border: 1px solid color-mix(in srgb, var(--color-sellum-primary-mid) 18%, transparent);
+  background: linear-gradient(180deg, #000000 0%, rgba(22, 27, 169, 0.025) 100%);
+}
+
+.border-section {
+  border-color: color-mix(in srgb, var(--color-sellum-primary-mid) 15%, rgba(255, 255, 255, 0.06));
+}
+
+.ring-sellum {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-sellum-primary-mid) 35%, transparent),
+    0 0 48px -8px rgba(22, 27, 169, 0.45);
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}
+
+@media (max-width: 640px) {
+  .animate-marquee {
+    animation-duration: 52s;
+  }
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+    transform: translateX(0);
+  }
+}
+
+.marquee-fade {
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.card-interactive {
+  @apply rounded-2xl backdrop-blur-sm transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)];
+  border: 1px solid color-mix(in srgb, var(--color-sellum-primary-mid) 16%, transparent);
+  background: linear-gradient(165deg, #000000 0%, rgba(22, 27, 169, 0.025) 100%);
+  @apply hover:-translate-y-1 hover:border-[#2a3dd6]/35;
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.card-interactive:hover {
+  box-shadow:
+    0 20px 56px -24px rgba(22, 27, 169, 0.35),
+    0 0 40px -20px rgba(22, 27, 169, 0.12);
+}
+
+.card-interactive:active {
+  transform: translateY(-2px) scale(0.996);
+}
+
+.card-interactive:focus-within {
+  outline: 2px solid color-mix(in srgb, var(--color-sellum-primary-soft) 45%, transparent);
+  outline-offset: 2px;
+}
+
+@keyframes hero-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.06;
+  }
+  50% {
+    opacity: 0.12;
+  }
+  85% {
+    opacity: 0.06;
+  }
+  100% {
+    transform: translateY(400%);
+    opacity: 0;
+  }
+}
+
+.hero-scanline {
+  animation: hero-scan 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scanline {
+    animation: none;
+    display: none;
+  }
+}
+
+@keyframes tech-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-tech-orbit {
+  animation: tech-orbit 140s linear infinite;
+}
+
+.animate-tech-orbit-reverse {
+  animation: tech-orbit 95s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tech-orbit,
+  .animate-tech-orbit-reverse {
+    animation: none;
+  }
+}
+
+@keyframes tech-beam-slide {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(380%);
+    opacity: 0;
+  }
+}
+
+.tech-beam-inner {
+  animation: tech-beam-slide 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-beam-inner {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@keyframes tech-ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: tech-ticker 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+}
+
+/* Brilho suave em elementos de destaque */
+@keyframes sellum-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-sellum-pulse {
+  animation: sellum-pulse 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sellum-pulse {
+    animation: none;
+  }
 }
